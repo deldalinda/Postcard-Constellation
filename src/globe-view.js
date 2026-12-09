@@ -4,6 +4,13 @@
 import { cityShort, thumb, PHONE, canvasDpr } from "./util.js";
 import { openLightbox } from "./lightbox.js";
 import { onSleep, onWake } from "./awake.js";
+import { HUB_ONWARD } from "./geo.js";
+
+// The only places that earn the six-pointed hub star: the gathering hubs and
+// the home base they forward to (Millbrook, Melbourne, Western Ukraine).
+// Any other "Sent to" place, such as Kerry's Vinnytsia (the Soldiers Kitchen
+// sewing team), is just where a trail ends and gets no star.
+const STAR_HUBS = new Set([...Object.keys(HUB_ONWARD), ...Object.values(HUB_ONWARD)]);
 
 // Four gradient stops with a steep ramp at the end: each travelling dash
 // fades in along its tail and snaps bright at the tip, reading as an arrow.
@@ -121,7 +128,7 @@ export function initGlobe(container, data, onSelect) {
   // glowing discs, places are a geometric mark. The entry below stays in the
   // points layer for ordering only — radius 0 renders nothing — and hubs
   // remain non-interactive (see onPointClick / onPointHover).
-  const waypointPoints = hubs.map((h) => ({
+  const waypointPoints = hubs.filter((h) => STAR_HUBS.has(h.key)).map((h) => ({
     id: h.id, lat: h.lat, lng: h.lng, size: 0,
     color: h.country === "Ukraine" ? "#96c8ff" : "#ffffff", isWaypoint: true,
     rgb: h.country === "Ukraine" ? "150, 200, 255" : "236, 234, 251",

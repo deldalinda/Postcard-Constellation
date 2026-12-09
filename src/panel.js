@@ -100,7 +100,7 @@ export function initPanel(data, { onShowJourney, onClose, onLightbox }) {
   function open(p) {
     content.innerHTML = `
       <div class="p-name">${p.name}</div>
-      <div class="p-place">${[p.city, p.country].filter(Boolean).join(" &middot; ")}</div>
+      <div class="p-place">${(p.city === p.country ? [p.country] : [p.city, p.country]).filter(Boolean).join(" &middot; ")}</div>
       <p class="p-bio">${p.bio}</p>
       <div class="p-journey">${journeyLine(p)}</div>
       ${
