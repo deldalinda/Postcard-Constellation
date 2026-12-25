@@ -4,6 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Postcard Constellation — An Interactive Exhibition of Postcards to the Front Project</title>
+  <meta name="description" content="An interactive globe of the postcard writers and front-line Defenders connected through Postcards to the Front. Explore their stories and cards." />
+  <!-- The page on postcardstothefrontcanada.com frames this one, and is the
+       address search results and shared links should lead to. -->
+  <link rel="canonical" href="https://postcardstothefrontcanada.com/constellation/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Postcards to the Front (Canada / Канада)" />
+  <meta property="og:title" content="Postcard Constellation — An Interactive Exhibition of Postcards to the Front Project" />
+  <meta property="og:description" content="An interactive globe of the postcard writers and front-line Defenders connected through Postcards to the Front. Explore their stories and cards." />
+  <meta property="og:url" content="https://postcardstothefrontcanada.com/constellation/" />
+  <meta property="og:image" content="https://postcardstothefrontcanada.com/wp-content/uploads/2026/08/constellation_v01-1.jpg" />
+  <meta property="og:image:alt" content="Illustrated night sky with two star constellations and one bright star above clouds, a lake and pine trees" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -11,9 +23,22 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="src/styles.css" />
+  <!-- Text for screen readers and search engines, taking no space on screen.
+       Kept here, not in styles.css: a browser holding yesterday's stylesheet
+       would otherwise print it across the sky. -->
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  </style>
 </head>
 <body>
-  <canvas id="starfield"></canvas>
+  <canvas id="starfield" aria-hidden="true"></canvas>
 
   <header id="topbar">
     <div class="brand">
@@ -26,6 +51,20 @@
       <button id="btn-starlight" role="tab" aria-selected="false">Starlights</button>
     </nav>
   </header>
+
+  <!-- For search engines and screen readers; not shown on screen. Leave out
+       head counts and anything that hints at the month's mystery. -->
+  <section class="sr-only" aria-labelledby="intro-title">
+    <h2 id="intro-title">A globe of postcards and the people who write them</h2>
+    <p>Postcard Constellation is a virtual exhibition from Postcards to the Front Canada.
+      It maps the people behind the project on a turning globe: postcard writers around the
+      world, and the people in Ukraine who receive their cards.</p>
+    <p>Each star is a real person, with where they write from, a few words from their
+      interview and photos of their postcards. Lines trace where the cards travelled.</p>
+    <p>Trails shows the globe. Constellations joins the stars that share something, and
+      every couple of months one constellation&rsquo;s name is hidden for visitors to guess.
+      Starlights gathers photos and messages from Defenders who received postcards.</p>
+  </section>
 
   <div id="display-controls" aria-label="Display options">
     <label class="switch"><input type="checkbox" id="tg-names" checked /><span>Participant names</span></label>
@@ -51,12 +90,17 @@
 
   <main>
     <section id="globe-view" class="view active">
-      <div id="globe"></div>
+      <div id="globe" role="group" aria-label="Interactive globe, described in the list that follows"></div>
+      <!-- main.js adds the list, from the same data as the globe -->
+      <div id="globe-text" class="sr-only">
+        <h2>Who is on the globe</h2>
+      </div>
       <div class="view-hint">Drag to spin the globe<br />click a glowing city to meet its writer</div>
     </section>
 
     <section id="constellation-view" class="view">
-      <canvas id="constellation"></canvas>
+      <canvas id="constellation" role="img"
+        aria-label="A night sky where people who share something are joined by lines into constellations"></canvas>
       <aside id="mystery-card">
         <button id="mc-min" type="button" aria-label="Minimize" title="Minimize">&#8722;</button>
         <p class="mc-eyebrow">This month&rsquo;s mystery</p>
