@@ -61,7 +61,7 @@ async function expectNothingDrawing(page) {
 // Opens the exhibition on the Constellations view: the globe keeps drawing
 // behind it, so all four animated canvases are running at once.
 async function openWithEverythingDrawing(page) {
-  await page.goto("/index.html");
+  await page.goto("/exhibition.html");
   await page.locator("#btn-constellation").tap();
   await expectEverySurfaceDrawing(page);
 }
@@ -76,7 +76,7 @@ test("the daylight globe uses the small texture on a phone", async ({ page }) =>
   const requested = [];
   page.on("request", (r) => requested.push(new URL(r.url()).pathname));
 
-  await page.goto("/index.html");
+  await page.goto("/exhibition.html");
   await page.locator("#dc-fab").tap();
   await page.locator("label", { hasText: "Daylight globe" }).tap();
 
