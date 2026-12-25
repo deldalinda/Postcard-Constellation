@@ -1,5 +1,6 @@
 import { initStarfield } from "./starfield.js";
 import { initGlobe } from "./globe-view.js";
+import { initGlobeText } from "./globe-text.js";
 import { initConstellation } from "./constellation.js";
 import { initStarlight } from "./starlight.js";
 import { initPanel } from "./panel.js";
@@ -9,6 +10,9 @@ const data = await loadData(); // single source of truth: the data/*.csv sheets
 const byId = new Map(data.participants.map((p) => [p.id, p]));
 
 initStarfield(document.getElementById("starfield"));
+
+// Before the globe: without WebGL (some crawlers) initGlobe throws and ends this script.
+initGlobeText(document.getElementById("globe-text"), data.participants);
 
 // --- view switching ---------------------------------------------------------
 const views = {
