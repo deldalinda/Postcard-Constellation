@@ -1,0 +1,11 @@
+{
+  "name": "postcard-constellation-checks",
+  "private": true,
+  "description": "Automated checks only. The exhibition itself has no build step and needs none of this.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
